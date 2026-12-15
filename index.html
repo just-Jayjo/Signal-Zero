@@ -17,7 +17,7 @@
 
     html, body { width: 100%; height: 100%; overflow: hidden; background: #000; font-family: 'Share Tech Mono', 'Courier New', monospace; touch-action: none; }
 
-    canvas { display: block; touch-action: none; ime-mode: disabled; }
+    canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; touch-action: none; ime-mode: disabled; }
 
     body::after {
       content: ''; position: fixed; inset: 0;
@@ -88,6 +88,7 @@
 
     #language-toggle {
       position: fixed; top: 8px; right: 150px; z-index: 416;
+      display: none;
       min-width: 44px; min-height: 44px; padding: 8px 12px;
       background: rgba(4,10,20,0.72); border: 1px solid rgba(0,242,255,0.3);
       color: rgba(0,242,255,0.85); font-family: 'Courier New', monospace;
@@ -966,7 +967,7 @@
       #pause-menu .pm-btn { font-size: 0.95rem; }
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-BZwd77qX.js"></script>
+  <script type="module" crossorigin src="./assets/index-Do3-MtsC.js"></script>
 </head>
 <body>
   <div id="loading-screen" role="status" aria-live="polite">
