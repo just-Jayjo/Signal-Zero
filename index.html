@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="一款在失控設施中穿越機械威脅的科幻動作射擊遊戲。">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -61,12 +62,41 @@
       background: rgba(4,10,20,0.72); border: 1px solid rgba(0,242,255,0.3);
       color: rgba(0,242,255,0.7); font-family: 'Courier New', monospace;
       font-size: 0.68rem; letter-spacing: 0.15em; cursor: pointer;
-      transition: all 0.2s; z-index: 415;
+      transition: all 0.2s; z-index: 415; pointer-events: auto;
     }
 
     #hud-guide-btn:hover { border-color: #00f2ff; color: #00f2ff; }
 
     body.touch-mode #hud-guide-btn { display: none !important; }
+
+    #loading-screen {
+      position: fixed; inset: 0; z-index: 500;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: #050a14; color: #00f2ff; font-family: 'Courier New', monospace;
+      letter-spacing: 0.24em; transition: opacity 0.45s ease;
+    }
+
+    #loading-screen.hidden { opacity: 0; pointer-events: none; }
+
+    #loading-screen .loading-label { font-size: 0.82rem; }
+
+    #loading-screen .loading-bar { width: min(260px, 70vw); height: 2px; margin-top: 18px; background: rgba(0,242,255,0.12); overflow: hidden; }
+
+    #loading-screen .loading-bar::after { content: ''; display:block; width:45%; height:100%; background:#00f2ff; animation:loadingSweep 1.2s ease-in-out infinite; }
+
+    @keyframes loadingSweep { 0%{transform:translateX(-100%)} 100%{transform:translateX(320%)} }
+
+    #language-toggle {
+      position: fixed; top: 8px; right: 14px; z-index: 416;
+      min-width: 44px; min-height: 44px; padding: 8px 12px;
+      background: rgba(4,10,20,0.72); border: 1px solid rgba(0,242,255,0.3);
+      color: rgba(0,242,255,0.85); font-family: 'Courier New', monospace;
+      font-size: 0.82rem; cursor: pointer; letter-spacing: 0.08em;
+    }
+
+    html, body { touch-action: manipulation; overscroll-behavior: none; }
+
+    button, [role="button"] { min-height: 44px; }
 
     /* 桌機（兩個小螢幕 media 都不成立）：操作指南按鈕與內容放大 */
 
@@ -933,9 +963,13 @@
       #pause-menu .pm-btn { font-size: 0.95rem; }
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-DgLDZuKE.js"></script>
+  <script type="module" crossorigin src="./assets/index-D62w7OFH.js"></script>
 </head>
 <body>
+  <div id="loading-screen" role="status" aria-live="polite">
+    <div class="loading-label" data-i18n="loading">載入中</div>
+    <div class="loading-bar" aria-hidden="true"></div>
+  </div>
     <div id="blocker">
       <div class="title-area">
         <h1>訊號：零層</h1>
@@ -953,14 +987,14 @@
       <div class="cr"></div><div class="cr"></div>
       <div class="dot"></div>
     </div>      <div id="health-panel">
-        <div class="label"><span class="ico ico-diamond"></span> 護盾完整性</div>
+        <div class="label"><span class="ico ico-diamond"></span> <span data-i18n="shieldIntegrity">護盾完整性</span></div>
         <div id="health-bar">
           <div class="segments"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
           <div id="health-fill" class="safe" style="width:100%"></div>
           <div id="health-num">100</div>
         </div>
         <div id="real-health-bar">
-          <div class="label"><span class="ico ico-diamond"></span> 實際生命</div>
+          <div class="label"><span class="ico ico-diamond"></span> <span data-i18n="realHealth">實際生命</span></div>
           <div class="bar-wrap">
             <div id="real-fill" style="width:100%"></div>
             <div id="real-health-num">100</div>
@@ -974,15 +1008,15 @@
     </div>
 
     <div id="enemy-panel">
-      <div class="label"><span class="ico ico-diamond"></span> 殘存敵軍</div>
+      <div class="label"><span class="ico ico-diamond"></span> <span data-i18n="remainingEnemies">殘存敵軍</span></div>
       <div id="enemy-count">0 / 0</div>
     </div>
-    <div id="reload-indicator">換彈中...</div>
-    <div id="level-hint">按 Q 前往下一層</div>
+    <div id="reload-indicator" data-i18n="reloading">換彈中...</div>
+    <div id="level-hint" data-i18n="nextLevel">按 Q 前往下一層</div>
     <div id="wave-message"></div>
     <div id="wave-countdown"></div>
     <div id="boss-health-container">
-      <div class="boss-label"><span class="ico ico-diamond"></span> 封鎖單位</div>
+      <div class="boss-label"><span class="ico ico-diamond"></span> <span data-i18n="blockedUnit">封鎖單位</span></div>
       <div id="boss-health-bar"><div id="boss-health-fill"></div></div>
     </div>
     <div id="kill-feed"></div>
@@ -994,13 +1028,13 @@
     </div>
     <div id="training-hint"></div>
     <div id="training-score"></div>
-    <button id="training-exit-hud"><span class="ico ico-cross"></span> 退出訓練</button>
+    <button id="training-exit-hud"><span class="ico ico-cross"></span> <span data-i18n="returnTraining">退出訓練</span></button>
     <div id="datalog-popup">
-      <div class="dl-label"><span class="ico ico-circle"></span> 資料紀錄已取得</div>
+      <div class="dl-label"><span class="ico ico-circle"></span> <span data-i18n="dataLogFound">資料紀錄已取得</span></div>
       <div class="dl-title"></div>
     </div>
     <div id="enemy-profile">
-      <div class="ep-header"><span class="ico ico-circle"></span> 敵情資料</div>
+      <div class="ep-header"><span class="ico ico-circle"></span> <span data-i18n="enemyIntel">敵情資料</span></div>
       <div class="ep-divider"></div>
       <div class="ep-icon-area"><span id="ep-icon" style="display:inline-block;filter:drop-shadow(0 0 6px rgba(0,242,255,0.4))"></span></div>
       <div class="ep-unit" id="ep-name">UNIT</div>
@@ -1019,45 +1053,45 @@
 
   <div id="difficulty-select">
     <div class="panel">
-      <div class="ds-title">訊號：零層</div>
+      <div class="ds-title" data-i18n="title">訊號：零層</div>
       <div class="ds-sub">SIGNAL ZERO</div>
       <div class="ds-divider"></div>
-      <button data-diff="easy">訓練模式<span class="btn-hint">安全環境 · 無限彈藥 · 選擇敵人類型</span></button>
-      <button data-diff="normal">標準模式<span class="btn-hint">預設難度 · 五層關卡 · 完整戰役</span></button>
-      <button data-diff="hard">挑戰模式<span class="btn-hint">強化敵人 · 高傷害 · 無失誤空間</span></button>
+      <button data-diff="easy"><span data-i18n="trainingMode">訓練模式</span><span class="btn-hint" data-i18n="trainingHint">安全環境 · 無限彈藥 · 選擇敵人類型</span></button>
+      <button data-diff="normal"><span data-i18n="standardMode">標準模式</span><span class="btn-hint" data-i18n="standardHint">預設難度 · 五層關卡 · 完整戰役</span></button>
+      <button data-diff="hard"><span data-i18n="hardMode">挑戰模式</span><span class="btn-hint" data-i18n="hardHint">強化敵人 · 高傷害 · 無失誤空間</span></button>
     </div>
   </div>
 
   <div id="training-select">
     <div class="panel">
-      <h2>選擇訓練目標</h2>
+      <h2 data-i18n="selectTrainingTarget">選擇訓練目標</h2>
       <div class="training-options">
         <button class="training-btn" data-enemy="targetDummy">
-          <span class="enemy-name">定點標靶</span>
-          <span class="enemy-desc">固定與移動靶射擊練習 · 熟悉武器手感與準度</span>
+          <span class="enemy-name" data-i18n="targetDummy">定點標靶</span>
+          <span class="enemy-desc" data-i18n="targetDummyDesc">固定與移動靶射擊練習 · 熟悉武器手感與準度</span>
         </button>
         <button class="training-btn" data-enemy="patrolBot">
-          <span class="enemy-name">巡邏機兵</span>
-          <span class="enemy-desc">中距離巡邏 · 保持 6-8m 側移射擊 · 練習精準射擊與掩體運用</span>
+          <span class="enemy-name" data-i18n="patrolBot">巡邏機兵</span>
+          <span class="enemy-desc" data-i18n="patrolBotDesc">中距離巡邏 · 保持 6-8m 側移射擊 · 練習精準射擊與掩體運用</span>
         </button>
         <button class="training-btn" data-enemy="rusher">
-          <span class="enemy-name">突擊無人機</span>
-          <span class="enemy-desc">高速逼近自爆單位 · 練習後撤射擊與距離控制 · 傷害極高</span>
+          <span class="enemy-name" data-i18n="rusher">突擊無人機</span>
+          <span class="enemy-desc" data-i18n="rusherDesc">高速逼近自爆單位 · 練習後撤射擊與距離控制 · 傷害極高</span>
         </button>
         <button class="training-btn" data-enemy="sniper">
-          <span class="enemy-name">狙擊無人機</span>
-          <span class="enemy-desc">遠距紅外鎖定 · 雷射瞄準線警示 · 練習快速移動與閃避</span>
+          <span class="enemy-name" data-i18n="sniper">狙擊無人機</span>
+          <span class="enemy-desc" data-i18n="sniperDesc">遠距紅外鎖定 · 雷射瞄準線警示 · 練習快速移動與閃避</span>
         </button>
       </div>
-      <div class="training-boss-label">魔王訓練</div>
+      <div class="training-boss-label" data-i18n="bossTraining">魔王訓練</div>
       <div class="training-options boss-options">
         <button class="training-btn boss-btn" data-enemy="boss1">
-          <span class="enemy-name">壁壘</span>
-          <span class="enemy-desc">防禦矩陣守護者 · 擊敗第 3 層後解鎖</span>
+          <span class="enemy-name" data-i18n="boss1">壁壘</span>
+          <span class="enemy-desc" data-i18n="boss1Desc">防禦矩陣守護者 · 擊敗第 3 層後解鎖</span>
         </button>
         <button class="training-btn boss-btn" data-enemy="boss2">
-          <span class="enemy-name">零層核心</span>
-          <span class="enemy-desc">最終訊號源 · 通關後解鎖</span>
+          <span class="enemy-name" data-i18n="boss2">零層核心</span>
+          <span class="enemy-desc" data-i18n="boss2Desc">最終訊號源 · 通關後解鎖</span>
         </button>
       </div>
     </div>
@@ -1065,22 +1099,22 @@
 
   <div id="results-screen">
     <div class="panel">
-      <h2 id="result-title">任務完成</h2>
+      <h2 id="result-title" data-i18n="missionComplete">任務完成</h2>
       <div id="result-subtitle" style="font-size:0.9rem;color:rgba(0,242,255,0.6);margin-bottom:10px;letter-spacing:0.1em;display:none;"></div>
       <div class="grade" id="grade">S</div>
-      <div class="stat">擊殺數 <span class="ico ico-arrow"></span> <span id="stat-kills">0</span></div>
-      <div class="stat">精準度 <span class="ico ico-arrow"></span> <span id="stat-accuracy">0%</span></div>
-      <div class="stat">通關時間 <span class="ico ico-arrow"></span> <span id="stat-time">0:00</span></div>
-      <button id="restart-btn">重新挑戰</button>
-      <button id="datalog-gallery-btn" style="margin-top:8px;background:transparent;border:1px solid rgba(0,242,255,0.3);color:rgba(0,242,255,0.6);padding:10px 24px;cursor:pointer;font-family:'Courier New',monospace;font-size:0.85rem;letter-spacing:0.15em;">檢索日誌</button>
+      <div class="stat"><span data-i18n="kills">擊殺數</span> <span class="ico ico-arrow"></span> <span id="stat-kills">0</span></div>
+      <div class="stat"><span data-i18n="accuracy">精準度</span> <span class="ico ico-arrow"></span> <span id="stat-accuracy">0%</span></div>
+      <div class="stat"><span data-i18n="completionTime">通關時間</span> <span class="ico ico-arrow"></span> <span id="stat-time">0:00</span></div>
+      <button id="restart-btn" data-i18n="retry">重新挑戰</button>
+      <button id="datalog-gallery-btn" data-i18n="datalogGallery" style="margin-top:8px;background:transparent;border:1px solid rgba(0,242,255,0.3);color:rgba(0,242,255,0.6);padding:10px 24px;cursor:pointer;font-family:'Courier New',monospace;font-size:0.85rem;letter-spacing:0.15em;">檢索日誌</button>
     </div>
   </div>
 
   <div id="datalog-gallery" style="display:none;position:fixed;inset:0;z-index:400;background:rgba(0,0,0,0.95);font-family:'Courier New',monospace;overflow-y:auto;">
     <div style="max-width:700px;margin:40px auto;padding:20px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;">
-        <span style="color:#00f2ff;font-size:1.2rem;letter-spacing:0.2em;">任務日誌存檔</span>
-        <span id="dgal-close" style="color:rgba(255,255,255,0.3);cursor:pointer;font-size:0.9rem;">✕ 關閉</span>
+        <span data-i18n="datalogArchive" style="color:#00f2ff;font-size:1.2rem;letter-spacing:0.2em;">任務日誌存檔</span>
+        <span id="dgal-close" data-i18n="close" style="color:rgba(255,255,255,0.3);cursor:pointer;font-size:0.9rem;">✕ 關閉</span>
       </div>
       <div id="dgal-entries"></div>
     </div>
@@ -1093,8 +1127,8 @@
 
   <div id="rotate-overlay">
     <div class="rot-phone"></div>
-    <div>請將裝置旋轉為橫向</div>
-    <div class="rot-sub">ROTATE DEVICE</div>
+    <div data-i18n="rotateDevice">請將裝置旋轉為橫向</div>
+    <div class="rot-sub" data-i18n="rotateDeviceSub">ROTATE DEVICE</div>
   </div>
 
   <div id="touch-controls">
@@ -1118,15 +1152,16 @@
 
   <div id="pause-menu">
     <div class="pm-panel">
-      <div class="pm-title">暫停</div>
-      <button id="pm-resume" class="pm-btn">繼續遊戲</button>
-      <button id="pm-restart" class="pm-btn">重新開始本層</button>
-      <button id="pm-guide-btn" class="pm-btn">操作指南</button>
-      <button id="pm-quit" class="pm-btn pm-danger">返回主選單</button>
+      <div class="pm-title" data-i18n="pause">暫停</div>
+      <button id="pm-resume" class="pm-btn" data-i18n="resume">繼續遊戲</button>
+      <button id="pm-restart" class="pm-btn" data-i18n="restartLevel">重新開始本層</button>
+      <button id="pm-guide-btn" class="pm-btn" data-i18n="operationGuide">操作指南</button>
+      <button id="pm-quit" class="pm-btn pm-danger" data-i18n="returnMain">返回主選單</button>
     </div>
   </div>
 
-  <button id="hud-guide-btn">操作指南</button>
+  <button id="hud-guide-btn" data-i18n="operationGuide">操作指南</button>
+  <button id="language-toggle" type="button" aria-label="Switch language">中 / EN</button>
 
   <div id="level-transition">
     <div id="lt-bg"></div>
@@ -1139,30 +1174,30 @@
   </div>
 
   <div id="pm-guide">
-        <div class="pg-head">操作指南</div>
+        <div class="pg-head" data-i18n="operationGuide">操作指南</div>
         <div class="pg-body">
           <div class="pg-col" data-mode="touch">
-            <div class="pg-row"><b><svg class="pg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="16" r="5.2"/><path d="M12 16V8.6"/><circle cx="12" cy="6.6" r="2.2"/></svg>左半螢幕拖曳</b><span>移動（推到底＝衝刺）</span></div>
-            <div class="pg-row"><b><svg class="pg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>右半螢幕拖曳</b><span>轉動視角</span></div>
-            <div class="pg-row"><b><svg class="pg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="7.2"/><path d="M12 1.9v4.6M12 17.5v4.6M1.9 12h4.6M17.5 12h4.6"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg>射擊鍵</b><span>按住持續開火</span></div>
-            <div class="pg-row"><b><svg class="pg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19.4V6.2"/><path d="M5.7 12.3 12 6l6.3 6.3"/></svg>跳躍鍵</b><span>跳躍</span></div>
-            <div class="pg-row"><b><svg class="pg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.6a8.5 8.5 0 1 1-2.7-6.2"/><path d="M20.6 4v5.3h-5.3"/></svg>切換武器鍵</b><span>循環切槍</span></div>
-            <div class="pg-row"><b>點彈藥數字</b><span>手動換彈</span></div>
-            <div class="pg-row"><b>清空敵人後點提示</b><span>前往下一層</span></div>
+            <div class="pg-row"><b><svg class="pg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="16" r="5.2"/><path d="M12 16V8.6"/><circle cx="12" cy="6.6" r="2.2"/></svg><span data-i18n="guideMoveTouch">左半螢幕拖曳</span></b><span data-i18n="guideMoveTouchDesc">移動（推到底＝衝刺）</span></div>
+            <div class="pg-row"><b><svg class="pg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span data-i18n="guideAimTouch">右半螢幕拖曳</span></b><span data-i18n="guideAimTouchDesc">轉動視角</span></div>
+            <div class="pg-row"><b><svg class="pg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="7.2"/><path d="M12 1.9v4.6M12 17.5v4.6M1.9 12h4.6M17.5 12h4.6"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg><span data-i18n="guideFireTouch">射擊鍵</span></b><span data-i18n="guideFireTouchDesc">按住持續開火</span></div>
+            <div class="pg-row"><b><svg class="pg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19.4V6.2"/><path d="M5.7 12.3 12 6l6.3 6.3"/></svg><span data-i18n="guideJumpTouch">跳躍鍵</span></b><span data-i18n="guideJumpTouchDesc">跳躍</span></div>
+            <div class="pg-row"><b><svg class="pg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.6a8.5 8.5 0 1 1-2.7-6.2"/><path d="M20.6 4v5.3h-5.3"/></svg><span data-i18n="guideWeaponTouch">切換武器鍵</span></b><span data-i18n="guideWeaponTouchDesc">循環切槍</span></div>
+            <div class="pg-row"><b data-i18n="guideAmmoTouch">點彈藥數字</b><span data-i18n="guideAmmoTouchDesc">手動換彈</span></div>
+            <div class="pg-row"><b data-i18n="guideNextTouch">清空敵人後點提示</b><span data-i18n="guideNextTouchDesc">前往下一層</span></div>
           </div>
           <div class="pg-col" data-mode="key">
-            <div class="pg-row"><b>W A S D</b><span>移動</span></div>
-            <div class="pg-row"><b>滑鼠</b><span>轉動視角</span></div>
-            <div class="pg-row"><b>左鍵</b><span>射擊</span></div>
-            <div class="pg-row"><b>右鍵</b><span>衝刺</span></div>
-            <div class="pg-row"><b>Space</b><span>跳躍</span></div>
-            <div class="pg-row"><b>R</b><span>換彈</span></div>
-            <div class="pg-row"><b>1 2 3</b><span>切換武器</span></div>
-            <div class="pg-row"><b>Q</b><span>清空敵人後前往下一層</span></div>
-            <div class="pg-row"><b>H</b><span>操作指南</span></div>
+            <div class="pg-row"><b data-i18n="guideMoveKey">W A S D</b><span data-i18n="guideMoveKeyDesc">移動</span></div>
+            <div class="pg-row"><b data-i18n="guideAimKey">滑鼠</b><span data-i18n="guideAimKeyDesc">轉動視角</span></div>
+            <div class="pg-row"><b data-i18n="guideFireKey">左鍵</b><span data-i18n="guideFireKeyDesc">射擊</span></div>
+            <div class="pg-row"><b data-i18n="guideSprintKey">右鍵</b><span data-i18n="guideSprintKeyDesc">衝刺</span></div>
+            <div class="pg-row"><b data-i18n="guideJumpKey">Space</b><span data-i18n="guideJumpKeyDesc">跳躍</span></div>
+            <div class="pg-row"><b data-i18n="guideReloadKey">R</b><span data-i18n="guideReloadKeyDesc">換彈</span></div>
+            <div class="pg-row"><b data-i18n="guideWeaponKey">1 2 3</b><span data-i18n="guideWeaponKeyDesc">切換武器</span></div>
+            <div class="pg-row"><b data-i18n="guideNextKey">Q</b><span data-i18n="guideNextKeyDesc">清空敵人後前往下一層</span></div>
+            <div class="pg-row"><b data-i18n="guideOpenKey">H</b><span data-i18n="guideOpenKeyDesc">操作指南</span></div>
           </div>
         </div>
-        <button id="pm-guide-close">收合指南</button>
+        <button id="pm-guide-close" data-i18n="collapseGuide">收合指南</button>
       </div>
 
 </body>
